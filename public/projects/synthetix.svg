@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <rect width="600" height="360" rx="12" fill="#121315"/>
+  <!-- Window top bar -->
+  <rect x="0" y="0" width="600" height="40" fill="#1A1C1E"/>
+  <circle cx="24" cy="20" r="5" fill="#bababa" opacity="0.6"/>
+  <circle cx="42" cy="20" r="5" fill="#bababa" opacity="0.6"/>
+  <circle cx="60" cy="20" r="5" fill="#ff0000" opacity="0.8"/>
+  <text x="300" y="24" fill="#bababa" font-family="monospace" font-size="12" text-anchor="middle" opacity="0.8">synthetix.sh — autonomous agent workflow</text>
+  
+  <!-- Content cards -->
+  <rect x="30" y="65" width="250" height="120" rx="8" fill="#1A1C1E" stroke="#bababa" stroke-opacity="0.2"/>
+  <text x="48" y="95" fill="#ffffff" font-family="sans-serif" font-weight="600" font-size="14">Agent Orchestration</text>
+  <rect x="48" y="112" width="140" height="8" rx="4" fill="#bababa" opacity="0.3"/>
+  <rect x="48" y="130" width="180" height="8" rx="4" fill="#bababa" opacity="0.2"/>
+  <rect x="48" y="152" width="70" height="18" rx="4" fill="#ff0000" opacity="0.2"/>
+  <text x="56" y="165" fill="#ff0000" font-family="monospace" font-size="10">Active (4 pods)</text>
+  
+  <rect x="310" y="65" width="260" height="120" rx="8" fill="#1A1C1E" stroke="#bababa" stroke-opacity="0.2"/>
+  <text x="328" y="95" fill="#ffffff" font-family="sans-serif" font-weight="600" font-size="14">Real-time Stream</text>
+  <polyline points="328,155 365,130 400,145 440,115 480,128 520,105 550,115" fill="none" stroke="#ff0000" stroke-width="2.5"/>
+  <circle cx="520" cy="105" r="4" fill="#ff0000"/>
+  
+  <!-- Terminal block at bottom -->
+  <rect x="30" y="205" width="540" height="125" rx="8" fill="#0A0B0C" stroke="#bababa" stroke-opacity="0.15"/>
+  <text x="48" y="235" fill="#bababa" font-family="monospace" font-size="12">$ synthetix deploy --target prod --cluster edge-us-east</text>
+  <text x="48" y="260" fill="#38bdf8" font-family="monospace" font-size="12">✔ Validated 14 agent subgraphs</text>
+  <text x="48" y="285" fill="#22c55e" font-family="monospace" font-size="12">✔ Pipeline synchronized [latency 18ms]</text>
+  <text x="48" y="310" fill="#ff0000" font-family="monospace" font-size="12">▶ Ready at https://synthetix.agent.internal</text>
+</svg>

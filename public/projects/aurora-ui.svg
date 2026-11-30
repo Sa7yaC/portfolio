@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <rect width="600" height="360" rx="12" fill="#131416"/>
+  <rect x="0" y="0" width="600" height="40" fill="#1A1C1E"/>
+  <circle cx="24" cy="20" r="5" fill="#bababa" opacity="0.6"/>
+  <circle cx="42" cy="20" r="5" fill="#bababa" opacity="0.6"/>
+  <circle cx="60" cy="20" r="5" fill="#ff0000" opacity="0.8"/>
+  <text x="300" y="24" fill="#bababa" font-family="monospace" font-size="12" text-anchor="middle" opacity="0.8">aurora-ui — headless component primitives</text>
+
+  <!-- Component gallery -->
+  <!-- Button specimens -->
+  <g transform="translate(40, 70)">
+    <rect x="0" y="0" width="160" height="40" rx="6" fill="#ff0000"/>
+    <text x="80" y="25" fill="#ffffff" font-family="sans-serif" font-weight="600" font-size="13" text-anchor="middle">Button Primary</text>
+
+    <rect x="180" y="0" width="160" height="40" rx="6" fill="#1A1C1E" stroke="#bababa" stroke-width="1.5"/>
+    <text x="260" y="25" fill="#ffffff" font-family="sans-serif" font-weight="600" font-size="13" text-anchor="middle">Button Outline</text>
+
+    <rect x="360" y="0" width="160" height="40" rx="6" fill="transparent" stroke="#ff0000" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="440" y="25" fill="#ff0000" font-family="sans-serif" font-weight="600" font-size="13" text-anchor="middle">Ghost State</text>
+  </g>
+
+  <!-- Input specimen -->
+  <g transform="translate(40, 140)">
+    <rect x="0" y="0" width="250" height="42" rx="6" fill="#1A1C1E" stroke="#bababa" stroke-opacity="0.4"/>
+    <text x="16" y="26" fill="#bababa" font-family="sans-serif" font-size="13">search primitives...</text>
+    <rect x="200" y="10" width="36" height="22" rx="4" fill="#2A2D30"/>
+    <text x="218" y="25" fill="#bababa" font-family="monospace" font-size="10" text-anchor="middle">⌘K</text>
+
+    <!-- Switch / Toggle -->
+    <rect x="300" y="6" width="60" height="30" rx="15" fill="#ff0000"/>
+    <circle cx="345" cy="21" r="11" fill="#ffffff"/>
+
+    <!-- Slider -->
+    <rect x="390" y="18" width="130" height="6" rx="3" fill="#2A2D30"/>
+    <rect x="390" y="18" width="80" height="6" rx="3" fill="#ff0000"/>
+    <circle cx="470" cy="21" r="9" fill="#ffffff" stroke="#ff0000" stroke-width="3"/>
+  </g>
+
+  <!-- Code token display -->
+  <rect x="40" y="210" width="520" height="120" rx="8" fill="#0C0D0E" stroke="#bababa" stroke-opacity="0.15"/>
+  <text x="60" y="240" fill="#a855f7" font-family="monospace" font-size="12">import <span fill="#ffffff">{</span> Button, Modal, Tooltip <span fill="#ffffff">}</span> from <span fill="#22c55e">'@aurora/primitives'</span>;</text>
+  <text x="60" y="270" fill="#bababa" font-family="monospace" font-size="12">&lt;<span fill="#ff0000">Button</span> variant=<span fill="#22c55e">"highlight"</span> size=<span fill="#22c55e">"sm"</span>&gt;</text>
+  <text x="80" y="295" fill="#ffffff" font-family="monospace" font-size="12">Deploy to Production</text>
+  <text x="60" y="318" fill="#bababa" font-family="monospace" font-size="12">&lt;/<span fill="#ff0000">Button</span>&gt;</text>
+</svg>

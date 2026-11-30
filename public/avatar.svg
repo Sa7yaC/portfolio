@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Subtle minimalist background -->
+  <rect width="200" height="200" rx="36" fill="#1A1C1E"/>
+  
+  <!-- Subtle accent grid line -->
+  <circle cx="100" cy="100" r="86" stroke="#bababa" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.4"/>
+  
+  <!-- Silhouette / Minimal character portrait -->
+  <g transform="translate(0, 10)">
+    <!-- Head -->
+    <circle cx="100" cy="74" r="34" fill="#FAFAFA"/>
+    <!-- Modern spectacles / glasses with highlight accent -->
+    <rect x="74" y="68" width="22" height="15" rx="5" stroke="#1A1C1E" stroke-width="2.5" fill="none"/>
+    <rect x="104" y="68" width="22" height="15" rx="5" stroke="#1A1C1E" stroke-width="2.5" fill="none"/>
+    <line x1="96" y1="75" x2="104" y2="75" stroke="#1A1C1E" stroke-width="2"/>
+    <circle cx="85" cy="75" r="2.5" fill="#ff0000"/>
+    <circle cx="115" cy="75" r="2.5" fill="#ff0000"/>
+    
+    <!-- Hair style -->
+    <path d="M66 70C66 50 78 40 100 40C122 40 134 50 134 70C128 58 116 54 100 54C84 54 72 58 66 70Z" fill="#1A1C1E"/>
+    
+    <!-- Shoulders / Torso -->
+    <path d="M48 162C48 128 72 120 100 120C128 120 152 128 152 162V180H48V162Z" fill="#F0F0F0"/>
+    <!-- Collar -->
+    <path d="M88 120L100 136L112 120" stroke="#bababa" stroke-width="2" fill="none"/>
+  </g>
+  
+  <!-- Status badge indicator on avatar -->
+  <circle cx="164" cy="164" r="14" fill="#1A1C1E" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="164" cy="164" r="6" fill="#ff0000">
+    <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

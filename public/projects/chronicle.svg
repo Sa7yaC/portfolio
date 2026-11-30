@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <rect width="600" height="360" rx="12" fill="#151719"/>
+  <rect x="0" y="0" width="600" height="40" fill="#1A1C1E"/>
+  <circle cx="24" cy="20" r="5" fill="#bababa" opacity="0.6"/>
+  <circle cx="42" cy="20" r="5" fill="#bababa" opacity="0.6"/>
+  <circle cx="60" cy="20" r="5" fill="#ff0000" opacity="0.8"/>
+  <text x="300" y="24" fill="#bababa" font-family="monospace" font-size="12" text-anchor="middle" opacity="0.8">chronicle.app — collaborative infinite canvas</text>
+
+  <!-- Canvas dot grid background -->
+  <pattern id="dotgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" fill="#bababa" opacity="0.15"/>
+  </pattern>
+  <rect x="20" y="55" width="560" height="280" rx="8" fill="url(#dotgrid)"/>
+
+  <!-- Collaborative nodes & connectors -->
+  <rect x="60" y="90" width="140" height="75" rx="8" fill="#1E2124" stroke="#bababa" stroke-opacity="0.3"/>
+  <circle cx="78" cy="110" r="6" fill="#ff0000"/>
+  <text x="92" y="114" fill="#ffffff" font-family="sans-serif" font-weight="600" font-size="12">Auth Protocol</text>
+  <rect x="75" y="130" width="100" height="6" rx="3" fill="#bababa" opacity="0.3"/>
+  <rect x="75" y="142" width="70" height="6" rx="3" fill="#bababa" opacity="0.2"/>
+
+  <!-- Connecting line -->
+  <path d="M200 127.5 C 240 127.5, 240 190, 280 190" stroke="#ff0000" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="280" y="150" width="150" height="80" rx="8" fill="#1E2124" stroke="#bababa" stroke-opacity="0.3"/>
+  <circle cx="298" cy="170" r="6" fill="#38bdf8"/>
+  <text x="312" y="174" fill="#ffffff" font-family="sans-serif" font-weight="600" font-size="12">CRDT Sync Engine</text>
+  <text x="298" y="200" fill="#bababa" font-family="monospace" font-size="10">State vector: v4.1.2</text>
+  <text x="298" y="215" fill="#22c55e" font-family="monospace" font-size="10">Peers online: 8</text>
+
+  <!-- Live Cursor 1 -->
+  <g transform="translate(450, 100)">
+    <polygon points="0,0 4,14 8,10 14,14 16,12 10,8 14,4" fill="#ff0000"/>
+    <rect x="12" y="14" width="60" height="18" rx="4" fill="#ff0000"/>
+    <text x="18" y="27" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="600">Satya (You)</text>
+  </g>
+
+  <!-- Live Cursor 2 -->
+  <g transform="translate(220, 230)">
+    <polygon points="0,0 4,14 8,10 14,14 16,12 10,8 14,4" fill="#a855f7"/>
+    <rect x="12" y="14" width="46" height="18" rx="4" fill="#a855f7"/>
+    <text x="18" y="27" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="600">Alex</text>
+  </g>
+</svg>
