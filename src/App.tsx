@@ -2,6 +2,7 @@ import React from 'react';
 import { Profile } from './components/Profile';
 import { TechStack } from './components/TechStack';
 import { Experience } from './components/Experience';
+import { GitHubHeatmap } from './components/GitHubHeatmap';
 import { Projects } from './components/Projects';
 import { Education } from './components/Education';
 import { Hobbies } from './components/Hobbies';
@@ -24,8 +25,12 @@ export const App: React.FC = () => {
         <Experience />
 
         <Separator />
-
+        
         <Projects />
+
+        <Separator />
+
+        <GitHubHeatmap />
 
         <Separator />
 

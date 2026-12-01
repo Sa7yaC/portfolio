@@ -7,7 +7,7 @@ export interface SocialLink {
 
 export interface TechItem {
   name: string;
-  category: 'frontend' | 'backend' | 'database' | 'devops' | 'design';
+  category: 'frontend' | 'backend' | 'database' | 'devops' | 'design' | 'version control' | 'version ctrl';
   iconSvg?: string;
   description?: string;
 }

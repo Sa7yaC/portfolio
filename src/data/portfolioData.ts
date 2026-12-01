@@ -44,7 +44,6 @@ export const portfolioData: PortfolioData = {
     { name: 'TypeScript', category: 'frontend' },
     { name: 'React', category: 'frontend' },
     { name: 'Nextjs', category: 'frontend' },
-    { name: 'TailwindCSS', category: 'frontend' },
     { name: 'JavaScript', category: 'frontend' },
     { name: 'Python', category: 'backend' },
     { name: 'Nodejs', category: 'backend' },
@@ -52,7 +51,8 @@ export const portfolioData: PortfolioData = {
     { name: 'MongoDB', category: 'database' },
     { name: 'Redis', category: 'database' },
     { name: 'Docker', category: 'devops' },
-    { name: 'Git', category: 'devops' },
+    { name: 'Git', category: 'version ctrl' },
+    { name: 'GitHub', category: 'version ctrl' },
     { name: 'AWS', category: 'devops' },
     { name: 'Figma', category: 'design' },
   ],
@@ -132,7 +132,7 @@ export const portfolioData: PortfolioData = {
 
   hobbies: [
     'Speed Cubing',
-    'Touch Typing (PR- 166WPM)',
-    'Chess (Rapid Rating - 633)',
+    'Touch Typing (PR - 166 WPM)',
+    'Chess (Rating - 633)',
   ],
 };

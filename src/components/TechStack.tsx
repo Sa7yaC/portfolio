@@ -1,6 +1,6 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { TechIcons } from './Icons';
+import { TechIconRenderer } from './TechStackIcons';
 
 export const TechStack: React.FC = () => {
   const { techStack } = portfolioData;
@@ -17,36 +17,30 @@ export const TechStack: React.FC = () => {
         </p>
       </div>
 
-      {/* Logo grid without category tabs */}
+      {/* Logo grid using pixel-perfect, collision-free official tech-stack-icons */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-1">
-        {techStack.map((tech) => {
-          const IconComponent = TechIcons[tech.name];
-          return (
-            <div
-              key={tech.name}
-              className="group flex items-center gap-3 py-2.5 px-1 rounded-lg hover:bg-surface transition-colors duration-200"
-            >
-              <div className="w-8 h-8 rounded-md bg-accent-light flex items-center justify-center p-1.5 shrink-0">
-                {IconComponent ? (
-                  <IconComponent className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110" />
-                ) : (
-                  <span className="text-xs font-mono font-bold text-primary">
-                    {tech.name.slice(0, 2)}
-                  </span>
-                )}
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-primary group-hover:text-highlight-ink transition-colors truncate">
-                  {tech.name}
-                </p>
-                <p className="text-xs font-mono text-accent-muted capitalize truncate">
-                  {tech.category}
-                </p>
-              </div>
+        {techStack.map((tech) => (
+          <div
+            key={tech.name}
+            className="group flex items-center gap-3 py-2.5 px-1 rounded-lg hover:bg-surface transition-colors duration-200"
+          >
+            <div className="w-8 h-8 rounded-md bg-accent-light flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+              <TechIconRenderer
+                name={tech.name}
+                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+              />
             </div>
-          );
-        })}
+
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-primary group-hover:text-highlight-ink transition-colors truncate">
+                {tech.name}
+              </p>
+              <p className="text-xs font-mono text-accent-muted capitalize truncate">
+                {tech.category}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

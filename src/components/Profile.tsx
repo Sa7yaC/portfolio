@@ -4,9 +4,34 @@ import { portfolioData } from '../data/portfolioData';
 import { sound } from '../utils/sound';
 import { XIcon } from './Icons';
 
+const HOVER_MESSAGES = [
+  "yup, it's me",
+  'nice to meet you',
+  'am i a good fit?',
+  "let's build something",
+  'thanks for stopping by',
+];
+
 export const Profile: React.FC = () => {
   const { profile } = portfolioData;
   const [copied, setCopied] = useState(false);
+  const [hoverIndex, setHoverIndex] = useState(-1);
+  const [showBubble, setShowBubble] = useState(false);
+
+  const handlePhotoEnter = () => {
+    setHoverIndex((prev) => (prev + 1) % HOVER_MESSAGES.length);
+    setShowBubble(true);
+  };
+
+  const handlePhotoLeave = () => {
+    setShowBubble(false);
+  };
+
+  const handlePhotoClick = () => {
+    sound.playTap(640, 0.04);
+    setHoverIndex((prev) => (prev + 1) % HOVER_MESSAGES.length);
+    setShowBubble(true);
+  };
 
   const handleCopyEmail = () => {
     sound.playTap(700, 0.05);
@@ -35,7 +60,42 @@ export const Profile: React.FC = () => {
     <section id="about" className="pt-8 md:pt-14 pb-2 scroll-mt-8" aria-label="Profile and About">
       <div className="flex flex-col sm:flex-row items-start gap-6 md:gap-8">
         {/* Left: Profile Photo */}
-        <div className="relative group shrink-0 self-center sm:self-start">
+        <div
+          className="relative group shrink-0 self-center sm:self-start cursor-pointer rounded-2xl"
+          role="button"
+          tabIndex={0}
+          aria-label={`${profile.name}'s profile photo — hover or activate for a message`}
+          onMouseEnter={handlePhotoEnter}
+          onMouseLeave={handlePhotoLeave}
+          onFocus={handlePhotoEnter}
+          onBlur={handlePhotoLeave}
+          onClick={handlePhotoClick}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handlePhotoClick();
+            }
+          }}
+        >
+          {/* Hover Speech Bubble */}
+          <div
+            role="status"
+            aria-live="polite"
+            className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 z-20 pointer-events-none transition-all duration-200 ease-out ${
+              showBubble
+                ? 'opacity-100 translate-y-0 scale-100'
+                : 'opacity-0 translate-y-1.5 scale-95'
+            }`}
+          >
+            <div className="relative bg-[#f3f3f3] text-[#525252] text-[13px] font-normal tracking-tight px-3.5 py-1.5 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] whitespace-nowrap">
+              {HOVER_MESSAGES[hoverIndex >= 0 ? hoverIndex : 0]}
+              <span
+                className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] w-0 h-0 border-x-[6px] border-x-transparent border-t-[6px] border-t-[#f3f3f3]"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+
           <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-accent/40 shadow-sm transition-all duration-300 group-hover:border-highlight-ink group-hover:shadow-md bg-surface-muted">
             <img
               src={profile.avatar}

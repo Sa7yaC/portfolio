@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
 
+interface MonkeytypePersonalBests {
+  time?: Record<string, Array<{ wpm: number; acc?: number; raw?: number }>>;
+  words?: Record<string, Array<{ wpm: number; acc?: number; raw?: number }>>;
+}
+
 export const Hobbies: React.FC = () => {
   const [hobbies, setHobbies] = useState<string[]>(portfolioData.hobbies);
 
   useEffect(() => {
-    // Dynamically fetch live Chess.com rapid rating
+    // 1. Dynamically fetch live Chess.com rapid rating
     const fetchChessRating = async () => {
       try {
         const res = await fetch('https://api.chess.com/pub/player/satya_18/stats');
@@ -16,7 +21,7 @@ export const Hobbies: React.FC = () => {
           setHobbies((prev) =>
             prev.map((hobby) =>
               hobby.toLowerCase().includes('chess')
-                ? `Chess (Rapid Rating - ${rapidRating})`
+                ? `Chess (Rating - ${rapidRating})`
                 : hobby
             )
           );
@@ -26,7 +31,43 @@ export const Hobbies: React.FC = () => {
       }
     };
 
+    // 2. Dynamically fetch live Monkeytype personal best
+    const fetchMonkeytypePB = async () => {
+      try {
+        const res = await fetch('https://api.monkeytype.com/users/sa7yaaa/profile');
+        if (!res.ok) return;
+        const result = await res.json();
+        const pbs = result?.data?.personalBests as MonkeytypePersonalBests | undefined;
+        if (pbs?.time) {
+          let maxWpm = 0;
+          Object.values(pbs.time).forEach((list) => {
+            if (Array.isArray(list)) {
+              list.forEach((entry) => {
+                if (entry?.wpm && entry.wpm > maxWpm) {
+                  maxWpm = entry.wpm;
+                }
+              });
+            }
+          });
+
+          if (maxWpm > 0) {
+            const roundedWpm = Math.round(maxWpm);
+            setHobbies((prev) =>
+              prev.map((hobby) =>
+                hobby.toLowerCase().includes('typing')
+                  ? `Touch Typing (PR - ${roundedWpm} WPM)`
+                  : hobby
+              )
+            );
+          }
+        }
+      } catch {
+        // Fall back gracefully to static portfolioData
+      }
+    };
+
     fetchChessRating();
+    fetchMonkeytypePB();
   }, []);
 
   return (
@@ -44,10 +85,12 @@ export const Hobbies: React.FC = () => {
       <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {hobbies.map((hobby) => {
           const isChess = hobby.toLowerCase().includes('chess');
-          return (
-            <li key={hobby} className="flex items-center gap-2 text-primary/90">
-              <span className="w-1 h-1 rounded-full bg-highlight shrink-0" aria-hidden="true" />
-              {isChess ? (
+          const isTyping = hobby.toLowerCase().includes('typing');
+
+          if (isChess) {
+            return (
+              <li key={hobby} className="flex items-center gap-2 text-primary/90">
+                <span className="w-1 h-1 rounded-full bg-highlight shrink-0" aria-hidden="true" />
                 <a
                   href="https://www.chess.com/member/satya_18"
                   target="_blank"
@@ -57,9 +100,31 @@ export const Hobbies: React.FC = () => {
                 >
                   <span>{hobby}</span>
                 </a>
-              ) : (
-                <span>{hobby}</span>
-              )}
+              </li>
+            );
+          }
+
+          if (isTyping) {
+            return (
+              <li key={hobby} className="flex items-center gap-2 text-primary/90">
+                <span className="w-1 h-1 rounded-full bg-highlight shrink-0" aria-hidden="true" />
+                <a
+                  href="https://monkeytype.com/profile/sa7yaaa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-highlight transition-colors inline-flex items-center gap-1 group"
+                  title="View Monkeytype profile (@sa7yaaa)"
+                >
+                  <span>{hobby}</span>
+                </a>
+              </li>
+            );
+          }
+
+          return (
+            <li key={hobby} className="flex items-center gap-2 text-primary/90">
+              <span className="w-1 h-1 rounded-full bg-highlight shrink-0" aria-hidden="true" />
+              <span>{hobby}</span>
             </li>
           );
         })}
