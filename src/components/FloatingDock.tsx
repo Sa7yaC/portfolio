@@ -17,7 +17,7 @@ import { sound } from '../utils/sound';
 
 export const FloatingDock: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('about');
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => sound.isEnabled());
   const [copied, setCopied] = useState<boolean>(false);
 
   const navItems = [
@@ -148,6 +148,7 @@ export const FloatingDock: React.FC = () => {
 
         {/* Sound toggle */}
         <button
+          data-sound-toggle="true"
           onClick={toggleSound}
           className={`relative p-2 rounded-full transition-all duration-200 group cursor-pointer before:absolute before:-inset-1.5 before:content-[''] ${
             soundEnabled
