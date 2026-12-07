@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -7,22 +8,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#1A1C1E",
+        canvas: "rgb(var(--rgb-bg) / <alpha-value>)",
+        card: "rgb(var(--rgb-card) / <alpha-value>)",
+        primary: "rgb(var(--rgb-primary) / <alpha-value>)",
         accent: {
-          DEFAULT: "#bababa",
-          light: "#eeeeee",
-          muted: "#737373",
-          strong: "#525252",
-          border: "#e5e5e5",
+          DEFAULT: "rgb(var(--rgb-accent) / <alpha-value>)",
+          light: "rgb(var(--rgb-accent-light) / <alpha-value>)",
+          muted: "rgb(var(--rgb-accent-muted) / <alpha-value>)",
+          strong: "rgb(var(--rgb-accent-strong) / <alpha-value>)",
+          border: "rgb(var(--rgb-accent-border) / <alpha-value>)",
         },
         surface: {
-          DEFAULT: "#fafafa",
-          muted: "#f0f0f0",
+          DEFAULT: "rgb(var(--rgb-surface) / <alpha-value>)",
+          muted: "rgb(var(--rgb-surface-muted) / <alpha-value>)",
         },
         highlight: {
-          DEFAULT: "#ff0000",
-          ink: "#b42318",
-          hover: "#b42318",
+          DEFAULT: "rgb(var(--rgb-highlight) / <alpha-value>)",
+          ink: "rgb(var(--rgb-highlight-ink) / <alpha-value>)",
+          hover: "rgb(var(--rgb-highlight-ink) / <alpha-value>)",
           soft: "rgba(255, 0, 0, 0.06)",
           subtle: "rgba(255, 0, 0, 0.12)",
         },

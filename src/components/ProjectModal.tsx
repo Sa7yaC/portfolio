@@ -62,7 +62,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-primary/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fade-in"
       onClick={() => {
         sound.playClick();
         onClose();
@@ -74,7 +74,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-accent/40 shadow-xl transition-all animate-scale-up"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-card border border-accent/40 shadow-xl transition-all animate-scale-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close first in DOM so focus lands on it when the dialog opens */}
@@ -84,13 +84,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             sound.playClick();
             onClose();
           }}
-          className="absolute top-3.5 right-3.5 z-30 p-2 rounded-full bg-white hover:bg-surface text-primary hover:text-highlight-ink border border-accent/40 transition-colors cursor-pointer shadow-sm"
+          className="absolute top-3.5 right-3.5 z-30 p-2 rounded-full bg-card hover:bg-surface text-primary hover:text-highlight-ink border border-accent/40 transition-colors cursor-pointer shadow-sm"
           aria-label="Close dialog"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="relative aspect-[16/9] w-full bg-neutral-100 overflow-hidden">
+        <div className="relative aspect-[16/9] w-full bg-surface-muted overflow-hidden">
           <img
             src={project.image}
             alt={project.title}
@@ -200,7 +200,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-primary text-white hover:bg-highlight-ink transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-primary text-canvas hover:bg-highlight-ink hover:text-white transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Live demo</span>

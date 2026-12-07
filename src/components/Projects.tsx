@@ -48,14 +48,14 @@ export const Projects: React.FC = () => {
         {projects.map((project) => (
           <article
             key={project.id}
-            className="group flex flex-col rounded-2xl border border-accent/40 bg-white overflow-hidden hover:border-accent transition-colors duration-300"
+            className="group flex flex-col rounded-2xl border border-accent/40 bg-card overflow-hidden hover:border-accent transition-colors duration-300"
           >
             {/* Image is the primary control that opens details */}
             <button
               type="button"
               onClick={() => openModal(project)}
               aria-label={`View details for ${project.title}`}
-              className="relative block w-full aspect-[16/10] overflow-hidden bg-neutral-100 text-left"
+              className="relative block w-full aspect-[16/10] overflow-hidden bg-surface-muted text-left"
             >
               {!loadedImages[project.id] && (
                 <span className="absolute inset-0 skeleton-loading z-10 block" aria-hidden="true" />
@@ -71,8 +71,8 @@ export const Projects: React.FC = () => {
                 loading="lazy"
               />
 
-              <span className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-white text-primary shadow-sm">
+              <span className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-card text-primary shadow-sm">
                   <Eye className="w-3.5 h-3.5 text-highlight-ink" />
                   <span>View details</span>
                 </span>

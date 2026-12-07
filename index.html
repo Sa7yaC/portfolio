@@ -7,6 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Satya's Portfolio - Software Engineer & Product Developer" />
   <title>Satya Prakash · Portfolio</title>
+  <!-- Apply persisted or system theme before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!-- Typography: Instrument Sans for text, JetBrains Mono for technical labels -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +27,7 @@
     rel="stylesheet">
 </head>
 
-<body class="bg-white text-primary font-body text-base antialiased selection:bg-red-100 selection:text-highlight">
+<body class="bg-canvas text-primary font-body text-base antialiased">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

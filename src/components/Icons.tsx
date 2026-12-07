@@ -123,7 +123,7 @@ export const InstitutionBadge: React.FC<{ name: string; logo?: string; className
     );
   }
   return (
-    <div className={`relative flex items-center justify-center rounded-xl bg-primary text-white font-mono font-bold text-xs shadow-sm ring-1 ring-accent/30 ${className}`}>
+    <div className={`relative flex items-center justify-center rounded-xl bg-primary text-canvas font-mono font-bold text-xs shadow-sm ring-1 ring-accent/30 ${className}`}>
       <span className="tracking-tighter uppercase">{name.slice(0, 2)}</span>
       <span className="absolute bottom-1 right-1 w-2 h-2 rounded-full bg-highlight"></span>
     </div>

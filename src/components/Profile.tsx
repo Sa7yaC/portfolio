@@ -87,10 +87,10 @@ export const Profile: React.FC = () => {
                 : 'opacity-0 translate-y-1.5 scale-95'
             }`}
           >
-            <div className="relative bg-[#f3f3f3] text-[#525252] text-[13px] font-normal tracking-tight px-3.5 py-1.5 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] whitespace-nowrap">
+            <div className="relative bg-[#f3f3f3] dark:bg-[#22252a] text-[#525252] dark:text-[#e5e7eb] text-[13px] font-normal tracking-tight px-3.5 py-1.5 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.35)] whitespace-nowrap">
               {HOVER_MESSAGES[hoverIndex >= 0 ? hoverIndex : 0]}
               <span
-                className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] w-0 h-0 border-x-[6px] border-x-transparent border-t-[6px] border-t-[#f3f3f3]"
+                className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] w-0 h-0 border-x-[6px] border-x-transparent border-t-[6px] border-t-[#f3f3f3] dark:border-t-[#22252a]"
                 aria-hidden="true"
               />
             </div>

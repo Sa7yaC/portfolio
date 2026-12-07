@@ -24,7 +24,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-primary selection:bg-red-100 selection:text-highlight pb-12">
+    <div className="min-h-screen bg-canvas text-primary pb-12 transition-colors duration-200">
       <main className="max-w-[680px] mx-auto px-5 sm:px-8 py-10 sm:py-16 transition-all">
         <Profile />
 

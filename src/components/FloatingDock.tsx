@@ -11,13 +11,17 @@ import {
   Mail,
   Check,
   ArrowUp,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { sound } from '../utils/sound';
+import { applyTheme, getInitialTheme, Theme } from '../utils/theme';
 
 export const FloatingDock: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('about');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => sound.isEnabled());
+  const [theme, setTheme] = useState<Theme>(() => getInitialTheme());
   const [copied, setCopied] = useState<boolean>(false);
 
   const navItems = [
@@ -81,6 +85,12 @@ export const FloatingDock: React.FC = () => {
     setSoundEnabled(isNowOn);
   };
 
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    applyTheme(next);
+  };
+
   const handleCopy = () => {
     sound.playTap(700, 0.05);
     navigator.clipboard.writeText(portfolioData.profile.email);
@@ -93,7 +103,7 @@ export const FloatingDock: React.FC = () => {
       className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 print:hidden"
       aria-label="Quick navigation dock"
     >
-      <nav className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full bg-white border border-accent/50 shadow-sm transition-all duration-300">
+      <nav className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full bg-card/95 backdrop-blur-md border border-accent/50 shadow-sm transition-all duration-300">
         {/* Navigation items */}
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -119,7 +129,7 @@ export const FloatingDock: React.FC = () => {
               )}
 
               {/* Floating tooltip on hover */}
-              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-xs font-mono text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
+              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-xs font-mono text-canvas opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
                 {item.label}
               </span>
             </button>
@@ -141,8 +151,25 @@ export const FloatingDock: React.FC = () => {
           ) : (
             <Mail className="w-4 h-4 transition-transform group-hover:scale-110" />
           )}
-          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-xs font-mono text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
+          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-xs font-mono text-canvas opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
             {copied ? 'Copied!' : 'Copy Email'}
+          </span>
+        </button>
+
+        {/* Theme toggle */}
+        <button
+          onClick={toggleTheme}
+          className="relative p-2 rounded-full text-accent-muted hover:text-primary hover:bg-surface transition-all duration-200 group cursor-pointer before:absolute before:-inset-1.5 before:content-['']"
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        >
+          {theme === 'dark' ? (
+            <Sun className="w-4 h-4 transition-transform group-hover:scale-110" />
+          ) : (
+            <Moon className="w-4 h-4 transition-transform group-hover:scale-110" />
+          )}
+          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-xs font-mono text-canvas opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
+            {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
           </span>
         </button>
 
@@ -163,7 +190,7 @@ export const FloatingDock: React.FC = () => {
           ) : (
             <VolumeX className="w-4 h-4" />
           )}
-          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-xs font-mono text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
+          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-primary px-2 py-0.5 text-xs font-mono text-canvas opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-md">
             {soundEnabled ? 'Sound: On' : 'Sound: Off'}
           </span>
         </button>

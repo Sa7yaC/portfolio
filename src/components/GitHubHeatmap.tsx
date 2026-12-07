@@ -16,11 +16,11 @@ interface ContributionsResponse {
 
 // Shades of red matching the portfolio's highlight palette (#ff0000 / #b42318)
 const RED_HEAT_LEVELS: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: '#eeeeee',
-  1: '#fecaca',
-  2: '#f87171',
-  3: '#ef4444',
-  4: '#b42318',
+  0: 'var(--heatmap-0)',
+  1: 'var(--heatmap-1)',
+  2: 'var(--heatmap-2)',
+  3: 'var(--heatmap-3)',
+  4: 'var(--heatmap-4)',
 };
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -162,7 +162,7 @@ export const GitHubHeatmap: React.FC = () => {
         </a>
       </div>
 
-      <div className="rounded-2xl border border-accent/40 bg-white p-4 sm:p-5 hover:border-accent transition-colors duration-300">
+      <div className="rounded-2xl border border-accent/40 bg-card p-4 sm:p-5 hover:border-accent transition-colors duration-300">
         {loading ? (
           <div className="space-y-3" aria-busy="true" aria-label="Loading GitHub contribution heatmap">
             <div className="h-3 w-32 rounded skeleton-loading" />

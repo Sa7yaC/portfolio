@@ -3,6 +3,20 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+  --rgb-bg: 255 255 255;
+  --rgb-card: 255 255 255;
+  --rgb-primary: 26 28 30;
+  --rgb-accent: 186 186 186;
+  --rgb-accent-light: 238 238 238;
+  --rgb-accent-muted: 115 115 115;
+  --rgb-accent-strong: 82 82 82;
+  --rgb-accent-border: 229 229 229;
+  --rgb-surface: 250 250 250;
+  --rgb-surface-muted: 240 240 240;
+  --rgb-highlight: 255 0 0;
+  --rgb-highlight-ink: 180 35 24;
+
   --color-primary: #1A1C1E;
   --color-accent: #bababa;
   --color-accent-muted: #737373;
@@ -10,6 +24,42 @@
   --color-surface-muted: #f0f0f0;
   --color-highlight: #ff0000;
   --color-highlight-ink: #b42318;
+
+  --heatmap-0: #eeeeee;
+  --heatmap-1: #fecaca;
+  --heatmap-2: #f87171;
+  --heatmap-3: #ef4444;
+  --heatmap-4: #b42318;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --rgb-bg: 14 15 17;
+  --rgb-card: 22 24 28;
+  --rgb-primary: 243 244 246;
+  --rgb-accent: 72 76 84;
+  --rgb-accent-light: 34 37 42;
+  --rgb-accent-muted: 156 163 175;
+  --rgb-accent-strong: 209 213 219;
+  --rgb-accent-border: 42 45 52;
+  --rgb-surface: 26 28 33;
+  --rgb-surface-muted: 38 41 47;
+  --rgb-highlight: 255 59 59;
+  --rgb-highlight-ink: 248 113 113;
+
+  --color-primary: #f3f4f6;
+  --color-accent: #484c54;
+  --color-accent-muted: #9ca3af;
+  --color-surface: #1a1c21;
+  --color-surface-muted: #26292f;
+  --color-highlight: #ff3b3b;
+  --color-highlight-ink: #f87171;
+
+  --heatmap-0: #23262d;
+  --heatmap-1: #4c1d1d;
+  --heatmap-2: #7f1d1d;
+  --heatmap-3: #dc2626;
+  --heatmap-4: #ff3b3b;
 }
 
 html {
@@ -20,10 +70,11 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #ffffff;
-  color: var(--color-primary);
+  background-color: rgb(var(--rgb-bg));
+  color: rgb(var(--rgb-primary));
   font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
+  transition: background-color 200ms ease, color 200ms ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -37,6 +88,16 @@ body {
 ::-moz-selection {
   background-color: rgba(255, 0, 0, 0.15);
   color: #ff0000;
+}
+
+:root.dark ::selection {
+  background-color: rgba(255, 59, 59, 0.25);
+  color: #ff6b6b;
+}
+
+:root.dark ::-moz-selection {
+  background-color: rgba(255, 59, 59, 0.25);
+  color: #ff6b6b;
 }
 
 /* Visible, consistent keyboard focus across every interactive element */
@@ -62,6 +123,17 @@ body {
     rgba(186, 186, 186, 0.12) 25%,
     rgba(186, 186, 186, 0.28) 37%,
     rgba(186, 186, 186, 0.12) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+:root.dark .skeleton-loading {
+  background: linear-gradient(
+    90deg,
+    rgba(72, 76, 84, 0.2) 25%,
+    rgba(72, 76, 84, 0.42) 37%,
+    rgba(72, 76, 84, 0.2) 63%
   );
   background-size: 400% 100%;
   animation: skeleton-shimmer 1.8s ease-in-out infinite;
@@ -107,12 +179,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bababa;
+  background: var(--color-accent);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #999999;
+  background: var(--color-accent-muted);
 }
 
 /* Respect reduced-motion at the source: no shimmer, no ping, no pulse */
