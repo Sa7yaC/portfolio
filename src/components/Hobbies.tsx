@@ -1,33 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { portfolioData } from '../data/portfolioData';
 
 export const Hobbies: React.FC = () => {
-  const [hobbies, setHobbies] = useState<string[]>(portfolioData.hobbies);
-
-  useEffect(() => {
-    // Dynamically fetch live Chess.com rapid rating
-    const fetchChessRating = async () => {
-      try {
-        const res = await fetch('https://api.chess.com/pub/player/satya_18/stats');
-        if (!res.ok) return;
-        const data = await res.json();
-        const rapidRating = data?.chess_rapid?.last?.rating;
-        if (rapidRating) {
-          setHobbies((prev) =>
-            prev.map((hobby) =>
-              hobby.toLowerCase().includes('chess')
-                ? `Chess (Rating - ${rapidRating})`
-                : hobby
-            )
-          );
-        }
-      } catch {
-        // Fall back gracefully to static portfolioData rating
-      }
-    };
-
-    fetchChessRating();
-  }, []);
+  const { hobbies } = portfolioData;
 
   return (
     <section id="hobbies" aria-label="Hobbies" className="py-2 scroll-mt-8">
