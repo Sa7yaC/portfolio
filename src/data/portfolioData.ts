@@ -132,7 +132,7 @@ export const portfolioData: PortfolioData = {
 
   hobbies: [
     'Speed Cubing',
-    'Touch Typing (PR - 166 WPM)',
+    'Football',
     'Chess (Rating - 633)',
   ],
 };
